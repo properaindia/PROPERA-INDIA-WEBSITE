@@ -2,7 +2,7 @@
 :root{
   --brand:#2B5C8F; --brand-dark:#1f4a78; --brand-deep:#16385b;
   --accent:#c8102e;
-  --wa:#128c4a; --wa-hover:#0e7a3f;
+  --wa:#0e7a3f; --wa-hover:#0b6633;
   --text:#23262F; --muted:#606870; --line:#e3e6ea;
   --bg:#ffffff; --bg-alt:#f4f6f9;
   --radius:12px; --shadow:0 10px 30px rgba(15,35,60,.12);

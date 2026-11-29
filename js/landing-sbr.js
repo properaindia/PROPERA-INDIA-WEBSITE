@@ -50,25 +50,41 @@
   window.gtag = function () { window.dataLayer.push(arguments); };
   var tagId = !isPlaceholder(CONFIG.adsId) ? CONFIG.adsId : (CONFIG.ga4Id || '');
   if (tagId) {
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(tagId);
-    document.head.appendChild(s);
-    gtag('js', new Date());
+    gtag('js', new Date());                       // queued in dataLayer, processed when the tag loads
     if (!isPlaceholder(CONFIG.adsId)) gtag('config', CONFIG.adsId);
     if (CONFIG.ga4Id) gtag('config', CONFIG.ga4Id);
   }
-  if (CONFIG.clarityId) {
-    (function (c, l, a, r, i, t, y) {
-      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(window, document, 'clarity', 'script', CONFIG.clarityId);
+
+  /* The heavy scripts (Google tag, Clarity) load after the first tap/scroll/key press, or 3 s after the
+     page has loaded, so they never slow down the first paint. Any tracked click loads them at once.
+     Events fired before they load wait in dataLayer, so no conversion is lost. */
+  var thirdPartyLoaded = false;
+  function loadThirdParty() {
+    if (thirdPartyLoaded) return;
+    thirdPartyLoaded = true;
+    if (tagId) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(tagId);
+      document.head.appendChild(s);
+    }
+    if (CONFIG.clarityId) {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', CONFIG.clarityId);
+    }
   }
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, loadThirdParty, { once: true, passive: true });
+  });
+  window.addEventListener('load', function () { setTimeout(loadThirdParty, 3000); });
 
   /* Fire a Google Ads conversion + a GA4 event. Safe if IDs are still placeholders. */
   function track(kind, where) {
     try {
+      loadThirdParty();
       var evt = { whatsapp: 'whatsapp_click', call: 'call_click', form: 'generate_lead', cta: 'cta_click' }[kind] || kind;
       gtag('event', evt, { event_category: 'sbr_landing', event_label: where || '', keyword: params.utm_term || '' });
       var label = CONFIG.labels[kind];
