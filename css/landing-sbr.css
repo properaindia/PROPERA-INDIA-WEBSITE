@@ -164,3 +164,23 @@ h1,h2,h3{line-height:1.2;margin:0}
   .hero-points li:nth-child(n+3){display:none}
   .form-card .row-2{display:none}   /* Interested in / Budget hidden on phones; values still sent as defaults */
 }
+
+
+/* --- Offer highlight (pay 15% now, balance on OC application, valid till Dec 2026) --- */
+.offer-bar{background:var(--accent);color:#fff}
+.offer-bar-inner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;padding-top:9px;padding-bottom:9px;font-size:14px;line-height:1.35;text-align:center}
+.offer-text span{white-space:nowrap}
+.offer-tag{background:#fff;color:var(--accent);font-weight:800;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.offer-link{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.offer-box{display:flex;flex-direction:column;gap:2px;background:#ffd24a;color:#16385b;border-radius:var(--radius);padding:12px 16px;margin:0 0 18px;max-width:440px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.offer-box-tag{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7a0c1c}
+.offer-box-main{font-size:clamp(20px,4.6vw,26px);font-weight:800;line-height:1.15}
+.offer-box-sub{font-size:14px;font-weight:600}
+.form-offer{background:#fff6d6;border:1px solid #f0d27a;color:#4a3700;border-radius:10px;padding:8px 12px;margin:0 0 14px;font-size:13.5px}
+.offer-note{background:#fff6d6;border:1px solid #f0d27a;border-left:5px solid var(--accent);color:#4a3700;border-radius:10px;padding:12px 16px;margin:12px 0 14px}
+[data-offer][hidden]{display:none!important}
+@media(max-width:639px){
+  .offer-tag{display:none}
+  .offer-box{padding:10px 14px;margin-bottom:14px}
+  .form-offer{display:none}
+}
